@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Churn - Autostock Intermediações</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 1);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        /* Custom scrollbar para a timeline */
+        .timeline-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                    Autostock Intermediações de Veículos
+                </h1>
+                <p class="text-slate-500 mt-1">Análise de Cancelamento (Churn) e Post-Mortem da Conta</p>
+            </div>
+            <div class="flex flex-wrap gap-2 md:gap-3">
+                <span class="bg-rose-100 text-rose-800 text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-ban"></i> Contrato Cancelado
+                </span>
+                <span class="bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2">
+                    <i class="fa-regular fa-clock"></i> 118 Dias de Retenção
+                </span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- KPI 1: Valor Perdido -->
+            <div class="glass-card rounded-2xl p-6 border-t-4 border-t-rose-500 transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium mb-1">Receita Perdida (Contrato)</p>
+                        <h3 class="text-2xl font-bold text-slate-800">R$ 12.964</h3>
+                    </div>
+                    <div class="bg-rose-50 p-3 rounded-xl text-rose-600">
+                        <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-rose-600 font-medium mt-4 flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-trend-down"></i> Impacto negativo no MRR
+                </p>
+            </div>
+
+            <!-- KPI 2: Motivo Principal -->
+            <div class="glass-card rounded-2xl p-6 border-t-4 border-t-orange-500 transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium mb-1">Motivo do Churn</p>
+                        <h3 class="text-xl font-bold text-slate-800 leading-tight mt-1">Falta de Suporte<br>e Ferramentas</h3>
+                    </div>
+                    <div class="bg-orange-50 p-3 rounded-xl text-orange-600">
+                        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 font-medium mt-3 flex items-center gap-1">
+                    Problemas com Carchat e ausência de retornos
+                </p>
+            </div>
+
+            <!-- KPI 3: Contexto Inicial -->
+            <div class="glass-card rounded-2xl p-6 border-t-4 border-t-blue-500 transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium mb-1">Perfil Operacional (Kick-off)</p>
+                        <h3 class="text-2xl font-bold text-slate-800">135<span class="text-sm text-slate-500 font-normal"> vendas/mês</span></h3>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-xl text-blue-600">
+                        <i class="fa-solid fa-car text-xl"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 font-medium mt-4 flex items-center gap-1">
+                    Estoque: 50 carros | Equipe: 5 vendedores
+                </p>
+            </div>
+
+            <!-- KPI 4: Dor Estratégica -->
+            <div class="glass-card rounded-2xl p-6 border-t-4 border-t-purple-500 transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium mb-1">Dor Principal Não Resolvida</p>
+                        <h3 class="text-lg font-bold text-slate-800 leading-tight mt-1">Capacitação da Equipe</h3>
+                    </div>
+                    <div class="bg-purple-50 p-3 rounded-xl text-purple-600">
+                        <i class="fa-solid fa-users-slash text-xl"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 font-medium mt-3 flex items-center gap-1">
+                    Dificuldade com 200 leads represados
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Gráfico de Saúde do Cliente (Health Score) -->
+            <div class="glass-card rounded-2xl p-6 col-span-1 lg:col-span-2 flex flex-col">
+                <h2 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-heart-pulse text-rose-500"></i> Evolução da Saúde do Cliente (Health Score)
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">Métrica estimada baseada no engajamento e feedbacks registrados no CRM durante os 118 dias.</p>
+                <div class="relative w-full flex-grow" style="min-height: 300px;">
+                    <canvas id="healthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Linha do Tempo de Interações Críticas -->
+            <div class="glass-card rounded-2xl p-6 col-span-1 flex flex-col max-h-[450px]">
+                <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-timeline text-slate-500"></i> Linha do Tempo Crítica
+                </h2>
+                
+                <div class="relative border-l border-slate-200 ml-3 space-y-6 mt-2 timeline-scroll overflow-y-auto pr-2 flex-grow">
+                    
+                    <div class="relative pl-6">
+                        <div class="absolute w-3 h-3 bg-green-500 rounded-full -left-[6.5px] top-1.5 border-2 border-white"></div>
+                        <p class="text-xs font-bold text-slate-400">20 a 28 de Abril</p>
+                        <h4 class="text-sm font-bold text-slate-800 mt-1">Aquisição e Fechamento</h4>
+                        <p class="text-xs text-slate-600 mt-1">Entrada via G30 Summit. Realizada Sessão Estratégica e contrato de mentoria assinado (R$ 12.964).</p>
+                    </div>
+
+                    <div class="relative pl-6">
+                        <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-[6.5px] top-1.5 border-2 border-white"></div>
+                        <p class="text-xs font-bold text-slate-400">14 de Maio</p>
+                        <h4 class="text-sm font-bold text-slate-800 mt-1">Reunião de Kick-off</h4>
+                        <p class="text-xs text-slate-600 mt-1">Alinhamento estratégico. Identificada necessidade de treinar vendedores para converter 200 leads parados.</p>
+                    </div>
+
+                    <div class="relative pl-6">
+                        <div class="absolute w-3 h-3 bg-orange-500 rounded-full -left-[6.5px] top-1.5 border-2 border-white"></div>
+                        <p class="text-xs font-bold text-slate-400">12 de Junho</p>
+                        <h4 class="text-sm font-bold text-slate-800 mt-1">Primeiro Alerta Crítico</h4>
+                        <p class="text-xs text-slate-600 mt-1">Cliente relata problemas operacionais com a ferramenta Carchat e trava novas compras (Mega Feirão).</p>
+                    </div>
+
+                    <div class="relative pl-6">
+                        <div class="absolute w-3 h-3 bg-rose-400 rounded-full -left-[6.5px] top-1.5 border-2 border-white"></div>
+                        <p class="text-xs font-bold text-slate-400">30 de Julho</p>
+                        <h4 class="text-sm font-bold text-slate-800 mt-1">Acionamento Jurídico</h4>
+                        <p class="text-xs text-slate-600 mt-1">Nota interna aponta que o jurídico da Autostock entrou em contato para cancelamento de contrato.</p>
+                    </div>
+
+                    <div class="relative pl-6 pb-2">
+                        <div class="absolute w-3 h-3 bg-rose-600 rounded-full -left-[6.5px] top-1.5 border-2 border-white shadow-[0_0_0_3px_rgba(225,29,72,0.2)]"></div>
+                        <p class="text-xs font-bold text-rose-600">10 a 17 de Agosto</p>
+                        <h4 class="text-sm font-bold text-slate-800 mt-1">Feedback Final e Churn</h4>
+                        <p class="text-xs text-slate-600 mt-1">Formulário respondido: "O produto não era o que eu esperava" e "Falta de suporte". Contrato perdido oficialmente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-rose-500 bg-rose-50/50">
+            <h2 class="text-lg font-bold text-rose-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-comment-dots"></i> Voz do Cliente (Último Registro)
+            </h2>
+            <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+                <div class="flex-grow">
+                    <p class="text-sm text-slate-800 italic leading-relaxed bg-white p-4 rounded-lg border border-rose-100 shadow-sm">
+                        "O produto não era o que eu esperava. Falta de suporte."
+                    </p>
+                    <p class="text-xs text-slate-500 mt-2 ml-1">
+                        — Extraído de pesquisa preenchida em 10/08/2026 às 16:34 por Vladimir (Gerente).
+                    </p>
+                </div>
+                <div class="w-full md:w-1/3 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-slate-800 mb-2 uppercase tracking-wide">Lições Aprendidas</h4>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                        <li>Gargalos técnicos (Carchat) podem travar toda a esteira comercial se não resolvidos rápido.</li>
+                        <li>Expectativas desalinhadas entre o momento da venda e a entrega operacional.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('healthChart').getContext('2d');
+            
+            // Dados simulados de Health Score (Saúde do Cliente) baseados na linha do tempo
+            const labels = ['Abril', 'Maio', 'Junho', 'Julho', 'Agosto'];
+            
+            // Inicia alto no fechamento, mantém no kick-off, cai no atrito do Carchat, zera no jurídico/churn
+            const data = [95, 85, 45, 15, 0];
+
+            // Criando gradiente para a área sob a linha
+            let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(225, 29, 72, 0.2)'); // rose-600 transparent
+            gradient.addColorStop(1, 'rgba(225, 29, 72, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Índice de Saúde (Health Score %)',
+                        data: data,
+                        borderColor: '#e11d48', // rose-600
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: ['#22c55e', '#3b82f6', '#f97316', '#fb7185', '#e11d48'],
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        tension: 0.3 // Curva leve
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            padding: 12,
+                            titleFont: { family: 'Inter', size: 14 },
+                            bodyFont: { family: 'Inter', size: 13 },
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.parsed.y + '% de Saúde';
+                                    if(context.dataIndex === 2) label += ' (Problemas Carchat)';
+                                    if(context.dataIndex === 3) label += ' (Acionamento Jurídico)';
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: '#f1f5f9',
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                font: { family: 'Inter', size: 12 },
+                                color: '#94a3b8',
+                                stepSize: 25,
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                font: { family: 'Inter', size: 12, weight: '500' },
+                                color: '#64748b'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
